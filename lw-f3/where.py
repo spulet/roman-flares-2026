@@ -1,6 +1,6 @@
 """LW-F3: does the extra light come from the star? 1) star positions in Roman's own lists, in and out of the event. 2) difference of image stacks with each image
 lined up on its neighbors (two images with a cosmic ray beside the star are left out), and the same for neighbors given a planted rise of the same size."""
-import os,sys; H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[os.path.join(H,'planet-search')]
+import os,sys; H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[os.path.join(H,'planet-search'),os.path.join(H,'code','planet-search')]
 import numpy as np,pandas as pd,warnings; warnings.filterwarnings('ignore')
 from concurrent.futures import ThreadPoolExecutor as TP
 from scipy.ndimage import map_coordinates

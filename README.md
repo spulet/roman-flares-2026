@@ -13,6 +13,9 @@ Seven candidates were found. Six had been posted earlier by other people, who ar
 | `candidates.csv` | the seven candidates |
 | `star-type/` | what kind of star LW-F2 is, and the corrected magnitudes |
 | `light/LW-F2.csv` | brightness of LW-F2 in every image |
+| `light/LW-F2-november-17.csv` | LW-F2 in the 7-hour watch of November 17, where it was steady (`star-type/november_17.py`) |
+| `light/LW-F3.csv` | brightness of LW-F3 in every image |
+| `lw-f3/` | LW-F3: where its extra light is, and whether its shape is a flare or a lens |
 | `photutils-check/` | LW-F2 measured again with photutils |
 
 ## Changes on January 1, 2027

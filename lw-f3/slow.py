@@ -1,10 +1,10 @@
 """LW-F3: does it vary apart from the event? 21-hour watch with the event left out, against stars of the same brightness; waves against a flare.
 Needs the measured section of detector 18 (see HOW-TO-REPEAT.md, with --detector 18)."""
-import os,sys; H=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; sys.path[:0]=[H+'planet-search']
+import os,sys; H=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; R0=os.environ.get('ROMAN_HOME',H).rstrip('/\\')+'/'; sys.path[:0]=[R0+'planet-search']
 import numpy as np,pandas as pd,warnings; warnings.filterwarnings('ignore')
 from scipy.optimize import curve_fit
 from planetsearch import season,share
-R=share.Own(H+'results/flares-long-watch/sections/1018_f3_wfi18',H+'results/temporary'); HH=season.Histories(R,print); c=np.cos(np.radians(-69.88)); j=int(np.argmin(np.hypot((HH.ra-79.617479)*c,HH.dec+69.881026))); D=dict(ra=HH.ra,dec=HH.dec,mag=HH.mag,frames=HH.frames); print('star at',HH.ra[j],HH.dec[j],HH.mag[j],flush=True)
+R=share.Own(R0+'results/flares-long-watch/sections/1018_f3_wfi18',R0+'results/temporary'); HH=season.Histories(R,print); c=np.cos(np.radians(-69.88)); j=int(np.argmin(np.hypot((HH.ra-79.617479)*c,HH.dec+69.881026))); D=dict(ra=HH.ra,dec=HH.dec,mag=HH.mag,frames=HH.frames); print('star at',HH.ra[j],HH.dec[j],HH.mag[j],flush=True)
 h=(pd.to_datetime(D['frames'].time,format='ISO8601')); h=((h-pd.Timestamp('2026-11-29 23:24:38.435')).dt.total_seconds()/3600).values
 k=np.where((abs(D['mag']-D['mag'][j])<.25))[0]; k=np.unique(np.r_[j,np.random.default_rng(1).permutation(k)[:1500]]); Y=-100*np.asarray(HH._clean(k,1),float)/1.0857; me=int(np.where(k==j)[0][0])
 ev=(h>2.3)&(h<5); P=np.r_[1.5,2,2.5,3,4,5,6,8,10,12,16,20,30]
