@@ -1,0 +1,2 @@
+photutils==3.2.0
+astropy==8.0.3

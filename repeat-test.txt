@@ -1,0 +1,4 @@
+December 31, 2026. A copy of this folder, a new Python 3.14 environment and new downloads from the public archive, on the same computer that made the list.
+Detector 2 only: 648 images measured in 22 minutes, searched in 4; 27 minutes in all with the installation.
+Result: the same 114,245 star records and the same 5,534 noticed events (strengths equal to within 0.0001). LW-F2 came back as star 97094, strength 14.12, height 0.0309 magnitudes, in both.
+Not repeated from a fresh copy: the other 17 detectors and the image checks.
