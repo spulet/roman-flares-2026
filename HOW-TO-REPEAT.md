@@ -17,3 +17,5 @@ env\Scripts\python flare_search.py 1018_f3_wfi02
 `results/flares-long-watch/sections/1018_f3_wfi02/events.csv` then lists everything the search noticed. `rules.py` holds the checks a find must pass (`good`). LW-F2 is star 97094 at 80.201381, -69.471995; star numbers can change if the archive reissues the images, so match by position.
 
 `image_check.py` and `long_check.py` are the image checks. `planetsearch/share.py` made the brightness tables, the second measurement and the outside checks.
+
+**Magnitudes:** the search prints magnitudes from the light inside a small circle, which are about 0.4 too faint. `candidates.csv` uses the Roman project's own star lists instead (`star-type/star_type.py`).

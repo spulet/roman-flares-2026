@@ -11,7 +11,28 @@ Seven candidates were found. Six had been posted earlier by other people, who ar
 | `image_check.py`, `long_check.py` | the image checks |
 | `planet-search/` | downloads the images and measures the stars |
 | `candidates.csv` | the seven candidates |
+| `star-type/` | what kind of star LW-F2 is, and the corrected magnitudes |
+| `light/LW-F2.csv` | brightness of LW-F2 in every image |
 | `photutils-check/` | LW-F2 measured again with photutils |
+
+## Changes on January 1, 2027
+
+- **Magnitudes corrected.** The first version gave all seven magnitudes about 0.3 to 0.4 too faint, because only the light inside a small circle was counted. They now come from the Roman project's own star lists (AB magnitudes, 12 quiet images each). Positions, times and percent changes are unchanged.
+- **The type of star behind LW-F2 was added** (`star-type/`).
+
+## What kind of star is LW-F2?
+
+Most likely a small yellow giant in the Large Magellanic Cloud, about 160,000 light-years away. Roman had imaged it in all eight of its color filters for camera calibration (programs 1006 and 1041), and Hubble imaged it on August 23, 2003 near the star cluster NGC 1928.
+
+- **Color and brightness:** V 20.59, I 19.66 and V-I 0.93 (Vega, Hubble). The giants of that galaxy at the same brightness have a middle V-I of 0.95, with a spread of 0.04.
+- **Movement:** 0.44 thousandths of an arcsecond a year against its neighbors over 23 years. Single stars there scatter by about 0.18 in each direction, so this is small, though a little more than most. Most nearer stars would have moved further.
+- **Rough size:** about 5,000 to 5,300 K, 5 to 6 times the width of the Sun and 20 times its light. This assumes the distance of that galaxy, a typical amount of dust, and metals at 40% of the Sun's.
+- **What it means for the event:** at that distance the extra light up to the last image is about 6 x 10^36 erg in this filter alone, thousands of times the energy of the largest flares recorded on the Sun. That would be a very powerful flare. Another kind of brightening, or a flare on an unseen star in the same spot, cannot be ruled out.
+- **Not known:** what it is made of. That needs a spectrum.
+
+`star-type/star_type.py` repeats all of this.
+
+To run it: `python star-type/star_type.py` from this folder.
 
 ## The photutils check
 

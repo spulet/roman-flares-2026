@@ -1,0 +1,22 @@
+what,value
+"V (Vega), Hubble 2003",20.59
+"I (Vega), Hubble 2003",19.66
+V-I,0.9274
+"V-I of giants at the same V, middle",0.9494
+their spread,0.04062
+number of them,91
+"red clump I, same catalog",18.53
+"moved east, mas a year, against neighbors",-0.4445
+moved north,0.02342
+"spread of one star, east",0.1792
+"spread, north",0.173
+temperature in K if dust reddens by 0.05,5017
+  light in Suns,18.97
+  width in Suns,5.765
+temperature in K if dust reddens by 0.10,5157
+  light in Suns,19.87
+  width in Suns,5.583
+temperature in K if dust reddens by 0.15,5311
+  light in Suns,20.8
+  width in Suns,5.387
+"extra light up to the last image, erg, F146 only, at 49.6 kpc",6.13e+36
