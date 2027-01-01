@@ -41,7 +41,7 @@ MJD0 = pd.Timestamp("1858-11-17")
 # ---------- brightness over time ----------
 
 class Own(Section):
-    """A measured section whose working copies go to a folder of our own, so that a search running at the same time is not disturbed."""
+    """A measured section whose working copies go to a separate folder, so that a search running at the same time is not disturbed."""
     def __init__(self, folder, tmp):
         super().__init__(folder)
         self.tmp = tmp
@@ -71,7 +71,7 @@ def light(section, stars, say=print):
 
 def second(section, row, images, threads=16):
     """The same star measured another way: the light fitted by the Roman project's own program, from its star list of each image, against steady neighbors.
-    Only the sky position and the images are shared with our own measurement."""
+    Only the sky position and the images are shared with the first measurement."""
     c = np.cos(np.radians(row.dec))
 
     def one(x):
@@ -244,7 +244,7 @@ def positions(text, P, r):
 
 
 def skydex(rows, r=10., file=None, say=print):
-    """Read all of Skydex's public text files, as they are now, and find every position near ours. Returns {name: [(distance, file)]} and how much was read."""
+    """Read all of Skydex's public text files, as they are now, and find every position near these. Returns {name: [(distance, file)]} and how much was read."""
     tmp = None
     if file is None:
         fd, tmp = tempfile.mkstemp(suffix=".tgz")
@@ -533,7 +533,7 @@ def make(rows, sections, folder, about, code=(), say=print, with_known=True, wit
             t["brightness_second_method"] = np.nan if o is None else t[["image"]].merge(o, on="image", how="left").brightness.values
             t.to_csv(p("light", q["name"] + ".csv"), index=False)
             _chart(t).to_csv(p("skydex-draft", f"chart-{q['name']}.csv"), index=False)
-            say(f"  {q['name']}: ours {two[-1]['ours_pct']:.2f}%, second method {two[-1]['second_pct']:.2f}%, agrees: {two[-1]['agrees']}")
+            say(f"  {q['name']}: this analysis {two[-1]['ours_pct']:.2f}%, second method {two[-1]['second_pct']:.2f}%, agrees: {two[-1]['agrees']}")
     pd.DataFrame(two).round(3).to_csv(p("second-measurement.csv"), index=False)
     rows.to_csv(p("candidates.csv"), index=False)
     with open(p("about.json"), "w", encoding="utf8") as f:
@@ -573,7 +573,7 @@ Positions are in degrees (ICRS). Times are the start of an image, in UTC. `chang
 
 ## Measured a second way
 
-The same stars, from the Roman project's own star lists (light fitted by its program) compared with steady neighbors. It uses the same images, so it checks our measuring, not the camera.
+The same stars, from the Roman project's own star lists (light fitted by its program) compared with steady neighbors. It uses the same images, so it checks the measuring, not the camera.
 
 {T(two.round(2))}
 

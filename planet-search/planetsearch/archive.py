@@ -145,7 +145,7 @@ def programs():
 # ---------- star lists (parquet) ----------
 
 class _Sparse(io.RawIOBase):
-    """Lets pyarrow read a file of which we only downloaded some pieces."""
+    """Lets pyarrow read a file of which only some pieces were downloaded."""
     def __init__(self, size, pieces): self.size, self.pieces, self.p = size, pieces, 0
     def readable(self): return True
     def seekable(self): return True
@@ -245,7 +245,7 @@ def _decompress(raw, kind, size):
 
 
 def image_blocks(key, size=None):
-    """Where the arrays we need sit in an image file: {name: (offset, numpy type, shape)}. Read from the file, never assumed."""
+    """Where the needed arrays sit in an image file: {name: (offset, numpy type, shape)}. Read from the file, never assumed."""
     size = size or file_size(key)
     head = b""
     while b"\n...\n" not in head and len(head) < min(size, 6_000_000):

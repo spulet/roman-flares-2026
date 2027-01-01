@@ -145,7 +145,7 @@ def build(folder, say=print, freeze=False, show=40):
         cols = [c for c in q if c.endswith("_pct") and not c.startswith("depth")]
         q = pd.concat([q[["depth_from_pct", "depth_to_pct", "planted"]], q[cols].mul(q.planted, axis=0)], axis=1).groupby(["depth_from_pct", "depth_to_pct"], as_index=False).sum()
         names = {"rule1_pct": "Found by the first rule", "both_rules_pct": "Found by either rule", "found_pct": "Found", "right_cycle_pct": "Found with the right cycle"}
-        P.append("<h2>How many dips does it catch?</h2><p>We added dips to the histories of real stars and searched again. Dips of every length and timing are included, some partly outside the watch.</p><div class='t'><table><thead><tr><th>Depth</th><th>Added</th>"
+        P.append("<h2>How many dips does it catch?</h2><p>Dips were added to the histories of real stars and searched again. Dips of every length and timing are included, some partly outside the watch.</p><div class='t'><table><thead><tr><th>Depth</th><th>Added</th>"
                  + "".join(f"<th>{names.get(c, c)}</th>" for c in cols) + "</tr></thead><tbody>")
         P += [f"<tr><td>{r.depth_from_pct:g} to {r.depth_to_pct:g}%</td><td>{int(r.planted):,}</td>" + "".join(f"<td>{r[c] / max(r.planted, 1):.1f}%</td>" for c in cols) + "</tr>" for _, r in q.iterrows()]
         P.append("</tbody></table></div>")

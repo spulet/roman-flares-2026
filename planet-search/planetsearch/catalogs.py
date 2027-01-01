@@ -1,4 +1,4 @@
-"""Known stars around a section, from VizieR: Gaia (also used to check our sky positions) and lists of variable stars.
+"""Known stars around a section, from VizieR: Gaia (also used to check the sky positions measured here) and lists of variable stars.
 When VizieR is down, the variable stars come from their own keeper, the AAVSO, and Gaia from its own archive."""
 import io
 import json
@@ -114,7 +114,7 @@ def flat(ra, dec, ra0, dec0):
 
 
 def position_error(ra, dec, mag, gaia):
-    """How far our positions sit from Gaia's, in arcseconds (east, north), and how many stars agree."""
+    """How far the positions measured here sit from Gaia's, in arcseconds (east, north), and how many stars agree."""
     ra0, dec0 = np.median(ra), np.median(dec)
     b = mag < np.nanquantile(mag, .3)
     X = flat(np.asarray(ra)[b], np.asarray(dec)[b], ra0, dec0)

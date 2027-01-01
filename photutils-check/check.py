@@ -1,5 +1,5 @@
 """A second check of the seven flare events with photutils, from the untouched archive pixels.
-Ours is used only to download strips of the images and to know roughly where each star is. photutils finds the stars in every image,
+The planetsearch code is used only to download strips of the images and to know roughly where each star is. photutils finds the stars in every image,
 lines the images up, and measures light in two circles minus a sky ring; the comparison stars are picked here by steadiness outside the event.
 usage, from the main folder after HOW-TO-REPEAT.md: python photutils-check/check.py NAME [every]   (every image in the event, one in `every` outside it)"""
 import sys,os,time,warnings,faulthandler; warnings.filterwarnings('ignore')

@@ -1,6 +1,6 @@
 """How big is the star, and how big is whatever crossed it? Uses Roman's F087 and F213 images of the same stars.
 
-A star's color says how hot it is and how much dust lies in front of it. Its brightness then gives its size, if we know how far
+A star's color says how hot it is and how much dust lies in front of it. Its brightness then gives its size, if it is known how far
 away it is. Two answers are worked out: one for a star in the crowded center of the galaxy, one for an ordinary star nearer to us.
 For a nearer star many sizes fit the same colors, so the size is a range, and "planet size possible" needs the whole range to be small.
 The size of the object follows from the share of light it blocks. That size is a minimum: a dip of which the bottom was missed,
@@ -19,7 +19,7 @@ from .catalogs import flat
 from .files import whole
 
 BANDS = ("f087", "f146", "f213")
-# Added to our magnitudes to put them on the usual scale, from 612 stars also seen by the VVV survey (Minniti et al., 2010).
+# Added to the magnitudes measured here to put them on the usual scale, from 612 stars also seen by the VVV survey (Minniti et al., 2010).
 # The largest one is mostly light outside the small circle in which the search measures stars.
 SCALE = {"f087": -.265, "f146": -.475, "f213": -.185}
 # Ordinary stars by temperature: brightness in each band minus total brightness, how much one magnitude of dust at 1.6 microns
@@ -55,7 +55,7 @@ def exposures(program, detector, ra, dec, most=10, reach=420):
 
 
 def match(X, mag, q, reach=4.):
-    """For each of our stars, the row of the same star in a star list; -1 if none. X, q: east and north in arcseconds."""
+    """For each star measured here, the row of the same star in a star list; -1 if none. X, q: east and north in arcseconds."""
     out = np.full(len(X), -1)
     b = np.argsort(mag)[:12000]
     n = [i for i in cKDTree(X[b]).query_ball_point(q[:: max(1, len(q) // 6000)], reach)]
