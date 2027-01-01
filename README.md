@@ -22,6 +22,7 @@ Seven candidates were found. Six had been posted earlier by other people, who ar
 
 - **Magnitudes corrected.** The first version gave all seven magnitudes about 0.3 to 0.4 too faint, because only the light inside a small circle was counted. They now come from the Roman project's own star lists (AB magnitudes, 12 quiet images each). Positions, times and percent changes are unchanged.
 - **The type of star behind LW-F2 was added** (`star-type/`).
+- **The limits of the LW-F2 claim were spelled out** (below). No measurement was changed.
 
 ## What kind of star is LW-F2?
 
@@ -36,6 +37,19 @@ Most likely a small yellow giant in the Large Magellanic Cloud, about 160,000 li
 `star-type/star_type.py` repeats all of this.
 
 To run it: `python star-type/star_type.py` from this folder.
+
+## What could be wrong with LW-F2
+
+- **The ending is missing.** The star was only about halfway back to normal when the images stopped, so a slow or irregular variable star is not ruled out.
+- **It was seen once.** The star was steady for 6.9 hours on November 17, 2026, but something that repeats every few days could have been missed.
+- **The energy is awkward.** Giants rarely flare: one study confirmed flares on only about 0.3% of the giants observed by the Kepler space telescope ([doi.org/10.1051/0004-6361/202039674](https://doi.org/10.1051/0004-6361/202039674)). That makes either the flare label or the distance less certain.
+- **The distance is not measured.** It rests on color, brightness and small movement. No distance or speed has been measured.
+- **It could be another star.** A fainter star hidden in the same spot could be the one that changed.
+- **One filter.** There is no second color to show whether the extra light was bluer than the star, as flares usually are.
+- **One camera.** Every way of measuring used the same images, so they check the measuring, not the camera.
+- **Many stars were searched.** LW-F2 was picked from about 1.79 million star records, so some chance finds are expected. The search run backward in time is reassuring (1 find against 7 forward, and that one was a camera fault), but the numbers are small.
+
+A spectrum would test the distance, and so the energy. A second event would help most with the rest.
 
 ## The photutils check
 
