@@ -1,6 +1,6 @@
 # Candidate stellar flares in Roman Space Telescope images
 
-The programs behind [10.5281/zenodo.25856453](https://doi.org/10.5281/zenodo.25856453): a search for short brightenings of faint stars in the 21-hour Roman watch of November 29-30, 2026 (program 1018, field 3, F146). The images are public. The brightness tables and outside checks are in the Zenodo record.
+The programs behind [10.5281/zenodo.25886363](https://doi.org/10.5281/zenodo.25886363) (version 2; the first version is [10.5281/zenodo.25856453](https://doi.org/10.5281/zenodo.25856453)): a search for short brightenings of faint stars in the 21-hour Roman watch of November 29-30, 2026 (program 1018, field 3, F146). The images are public. The brightness tables and outside checks are in the Zenodo record.
 
 Seven candidates were found. Six had been posted earlier by other people, who are credited in `candidates.csv`. For one, **LW-F2** (Roman J052048.33-692819.2), no earlier post was found. All are candidates, not confirmed discoveries. Analysis and writing were done with Super Intelligence (SI) assistance.
 
